@@ -314,12 +314,10 @@ _VEHICLE_ENDPOINTS: dict[str, dict[str, EndpointDefinition | None]] = {
     "TWE1VE": {  # Renault Twingo E-Tech
         "actions/charge-set-mode": None,  # Reason: err.func.wired.forbidden
         "actions/charge-set-schedule": None,  # Reason: err.func.wired.forbidden
-        "actions/charge-start": _KCM_ENDPOINTS["actions/charge-start-via-settings"],
         "actions/charge-stop": None,  # Not supported - use charger to stop
         "actions/horn-start": _DEFAULT_ENDPOINTS["actions/horn-start"],
         "actions/hvac-set-schedule": None,  # Reason: err.func.wired.forbidden
         "actions/hvac-start": _DEFAULT_ENDPOINTS["actions/hvac-start"],
-        "actions/hvac-stop": _KCA_ALTERNATIVE_ENDPOINTS["actions/hvac-stop"],
         "actions/lights-start": _DEFAULT_ENDPOINTS["actions/lights-start"],
         "actions/refresh-location": _DEFAULT_ENDPOINTS["actions/refresh-location"],
         "alerts": None,  # Reason: err.func.wired.not-found
