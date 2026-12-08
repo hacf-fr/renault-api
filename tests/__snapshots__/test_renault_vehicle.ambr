@@ -1252,6 +1252,14 @@
 # ---
 # name: test_get_endpoints[tests/fixtures/kamereon/vehicles/zoe_50.1.json]
   dict({
+    'actions/charge-set-mode': EndpointDefinition(
+      endpoint='/kca/car-adapter/v1/cars/{vin}/actions/charge-mode',
+      mode='default',
+    ),
+    'actions/charge-set-schedule': EndpointDefinition(
+      endpoint='/kca/car-adapter/v2/cars/{vin}/actions/charge-schedule',
+      mode='default',
+    ),
     'actions/charge-start': EndpointDefinition(
       endpoint='/kca/car-adapter/v1/cars/{vin}/actions/charging-start',
       mode='default',

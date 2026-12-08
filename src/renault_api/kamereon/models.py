@@ -381,6 +381,10 @@ _VEHICLE_ENDPOINTS: dict[str, dict[str, EndpointDefinition | None]] = {
         "soc-levels": None,  # not supported
     },
     "X102VE": {  # ZOE phase 2
+        "actions/charge-set-mode": _DEFAULT_ENDPOINTS["actions/charge-set-mode"],
+        "actions/charge-set-schedule": _DEFAULT_ENDPOINTS[
+            "actions/charge-set-schedule"
+        ],
         "actions/charge-start": _DEFAULT_ENDPOINTS["actions/charge-start"],
         "actions/charge-stop": _KCM_ENDPOINTS[  # Uses KCM pause-resume
             "actions/charge-stop-via-pause-resume"
