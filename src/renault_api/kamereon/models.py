@@ -800,12 +800,6 @@ _VEHICLE_ENDPOINTS: dict[str, dict[str, EndpointDefinition | None]] = {
     "Z1D1CE": {  # Alpine A390
         "actions/charge-set-mode": None,  # charge-mode GET forbidden
         "actions/charge-set-schedule": None,  # kca charge-schedule GET forbidden
-        "actions/charge-start": _KCM_ENDPOINTS[
-            "actions/charge-start-via-settings"
-        ],  # not tested, same as A5E1AE
-        "actions/charge-stop": None,  # not tested, not supported on A5E1AE
-        "actions/horn-start": _DEFAULT_ENDPOINTS["actions/horn-start"],  # not tested
-        "actions/hvac-set-schedule": None,  # not tested, not exposed on A5E1AE
         "actions/hvac-start": _DEFAULT_ENDPOINTS["actions/hvac-start"],  # confirmed
         # "cancel" is accepted (returns an id) but ignored by the car; "stop" works
         "actions/hvac-stop": _KCA_ALTERNATIVE_ENDPOINTS["actions/hvac-stop"],
