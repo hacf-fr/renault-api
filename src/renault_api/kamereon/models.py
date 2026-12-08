@@ -381,6 +381,10 @@ _VEHICLE_ENDPOINTS: dict[str, dict[str, EndpointDefinition | None]] = {
         "soc-levels": None,  # not supported
     },
     "X102VE": {  # ZOE phase 2
+        "actions/charge-set-mode": _DEFAULT_ENDPOINTS["actions/charge-set-mode"],
+        "actions/charge-set-schedule": _DEFAULT_ENDPOINTS[
+            "actions/charge-set-schedule"
+        ],
         "actions/charge-start": _DEFAULT_ENDPOINTS["actions/charge-start"],
         "actions/charge-stop": _KCM_ENDPOINTS[  # Uses KCM pause-resume
             "actions/charge-stop-via-pause-resume"
@@ -461,6 +465,8 @@ _VEHICLE_ENDPOINTS: dict[str, dict[str, EndpointDefinition | None]] = {
         "actions/charge-stop": None,  # Reason: "err.func.wired.forbidden" (kcm pause-resume) / "err.func.wired.invalid-body-format" (default)  # noqa: E501
         "actions/horn-start": _DEFAULT_ENDPOINTS["actions/horn-start"],
         "actions/hvac-start": _DEFAULT_ENDPOINTS["actions/hvac-start"],
+        # hvac-stop: "cancel" is accepted (200) but has no effect, "stop" works
+        "actions/hvac-stop": _KCA_ALTERNATIVE_ENDPOINTS["actions/hvac-stop"],
         "actions/lights-start": _DEFAULT_ENDPOINTS["actions/lights-start"],
         "battery-status": _DEFAULT_ENDPOINTS["battery-status"],
         "charge-mode": None,
@@ -486,7 +492,7 @@ _VEHICLE_ENDPOINTS: dict[str, dict[str, EndpointDefinition | None]] = {
         "battery-status": _DEFAULT_ENDPOINTS["battery-status"],
         "charge-history": None,  # Reason: "err.func.wired.not-found"
         "charge-mode": None,  # Reason: "err.func.vcps.ev.charge-mode.error"
-        "charge-schedule": None,  # Reason: "err.func.vcps.ev.charge-schedule.error"
+        "charge-schedule": _KCM_ENDPOINTS["charge-schedule-via-settings"],
         "charging-settings": _DEFAULT_ENDPOINTS["charging-settings"],
         "cockpit": _DEFAULT_ENDPOINTS["cockpit"],
         "hvac-history": None,  # Reason: "err.func.wired.not-found"
@@ -560,6 +566,36 @@ _VEHICLE_ENDPOINTS: dict[str, dict[str, EndpointDefinition | None]] = {
         "notification-settings": None,  # err.func.vcps.users-helper...
         "pressure": _DEFAULT_ENDPOINTS["pressure"],
         "res-state": None,  # err.func.wired.notFound
+    },
+    "XFK1EV": {  # RENAULT KANGOO 3
+        "actions/charge-set-mode": None,  # err.func.vcps.ev.charge-mode.error
+        "actions/charge-set-schedule": None,  # err.func.vcps.ev.charge-schedule.error
+        "actions/charge-start": _DEFAULT_ENDPOINTS["actions/charge-start"],
+        "actions/charge-stop": None,  # Not supported
+        "actions/horn-start": None,  # err.func.access.denied.for.this.resource
+        "actions/hvac-set-schedule": _DEFAULT_ENDPOINTS["actions/hvac-set-schedule"],
+        "actions/hvac-start": _DEFAULT_ENDPOINTS["actions/hvac-start"],
+        "actions/hvac-stop": None,  # Not supported
+        "actions/lights-start": None,  # err.func.access.denied.for.this.resource
+        "actions/refresh-location": _DEFAULT_ENDPOINTS["actions/refresh-location"],
+        "alerts": None,  # Reason: "err.func.wired.not-found"
+        "battery-status": _DEFAULT_ENDPOINTS["battery-status"],
+        "charge-history": None,  # Reason: "err.func.wired.not-found"
+        "charge-mode": None,  # Reason: "err.func.vcps.ev.charge-mode.error"
+        "charge-schedule": None,  # Reason: "err.func.vcps.ev.charge-schedule.error"
+        "charges": _DEFAULT_ENDPOINTS["charges"],
+        "charging-settings": _DEFAULT_ENDPOINTS["charging-settings"],
+        "cockpit": _DEFAULT_ENDPOINTS["cockpit"],
+        "hvac-history": None,  # Reason: "err.func.wired.not-found"
+        "hvac-sessions": None,  # Reason: "err.func.wired.not-found"
+        "hvac-settings": _DEFAULT_ENDPOINTS["hvac-settings"],
+        "hvac-status": _DEFAULT_ENDPOINTS["hvac-status"],
+        "location": _DEFAULT_ENDPOINTS["location"],
+        "lock-status": None,  # Reason: "err.func.wired.notFound"
+        "notification-settings": None,  # Reason: "err.func.vcps.users-helper.get-notification-settings.error"  # noqa: E501
+        "pressure": _DEFAULT_ENDPOINTS["pressure"],
+        "res-state": None,  # Reason: "err.func.wired.notFound"
+        "soc-levels": None,  # Reason: "err.func.wired.forbidden"
     },
     "XHN1CP": {  # Rafale
         "actions/charge-start": None,  # err.func.wired.forbidden
