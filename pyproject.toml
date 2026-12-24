@@ -62,7 +62,7 @@ docs = [
     "myst-parser==5.2.1; python_version >= '3.14'",
     "sphinx==9.2.0; python_version >= '3.14'",
     "sphinx-autobuild==2025.8.25; python_version >= '3.14'",
-    "sphinx-click==6.2.0; python_version >= '3.14'",
+    "sphinx-click==6.3.0; python_version >= '3.14'",
 ]
 
 [tool.uv]
