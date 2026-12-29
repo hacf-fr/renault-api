@@ -54,7 +54,7 @@ dev = [
     "syrupy==7.0.4",
     "ty==1.5.0",
     "yamllint==1.38.0",
-    "zizmor==1.33.1",
+    "zizmor==1.34.0",
 ]
 # docs (Python >= 3.14)
 docs = [
