@@ -1686,7 +1686,7 @@ docs = [
     { name = "myst-parser", marker = "python_full_version >= '3.14'", specifier = "==5.2.1" },
     { name = "sphinx", marker = "python_full_version >= '3.14'", specifier = "==9.2.0" },
     { name = "sphinx-autobuild", marker = "python_full_version >= '3.14'", specifier = "==2025.8.25" },
-    { name = "sphinx-click", marker = "python_full_version >= '3.14'", specifier = "==6.2.0" },
+    { name = "sphinx-click", marker = "python_full_version >= '3.14'", specifier = "==6.4.0" },
 ]
 
 [[package]]
@@ -1824,16 +1824,16 @@ wheels = [
 
 [[package]]
 name = "sphinx-click"
-version = "6.2.0"
+version = "6.4.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
     { name = "docutils" },
     { name = "sphinx" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/9a/ed/a9767cd1b8b7fbdf260a89d5c8c86e20e3536b9878579e5ab7965a291e55/sphinx_click-6.2.0.tar.gz", hash = "sha256:fc78b4154a4e5159462e36de55b8643747da6cda86b3b52a8bb62289e603776c", size = 27035, upload-time = "2025-12-04T19:33:05.437Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f8/51/40915533384c414f6954224c0ff00a2cc174e49eabeceb4555fb0aab68f5/sphinx_click-6.4.0.tar.gz", hash = "sha256:fb4cc6fdc0981e2143a340fc93e0d7cde933db12df7080abd6b595b5f5b0391d", size = 39271, upload-time = "2026-12-30T11:47:42.964Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/44/bd/cb244695f67f77b0a36200ce1670fc42a6fe2770847e870daab99cc2b177/sphinx_click-6.2.0-py3-none-any.whl", hash = "sha256:1fb1851cb4f2c286d43cbcd57f55db6ef5a8d208bfc3370f19adde232e5803d7", size = 8939, upload-time = "2025-12-04T19:33:04.037Z" },
+    { url = "https://files.pythonhosted.org/packages/06/04/69de98c6261c1be07afb401b10305f007fc51d3775ca7f94dd55c24ce30a/sphinx_click-6.4.0-py3-none-any.whl", hash = "sha256:068cae6b65ab9b477984370a44500e7e8d6816f89984526a774aa9d38fe5d02b", size = 10477, upload-time = "2026-12-30T11:47:41.772Z" },
 ]
 
 [[package]]
