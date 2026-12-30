@@ -51,7 +51,7 @@ dev = [
     "pytest-asyncio==1.5.0",
     "pytest-cov==7.1.0",
     "ruff==0.17.8",
-    "syrupy==7.0.4",
+    "syrupy==8.0.2",
     "ty==1.5.0",
     "yamllint==1.38.0",
     "zizmor==1.34.0",
