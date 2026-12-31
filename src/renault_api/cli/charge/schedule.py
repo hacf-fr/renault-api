@@ -48,12 +48,16 @@ async def show(
     vehicle = await renault_vehicle.get_vehicle(
         websession=websession, ctx_data=ctx_data
     )
-    endpoint_definition = await vehicle.get_endpoint_definition("charge-schedule")
-    response = await vehicle.get_charge_schedule()
-    if endpoint_definition.mode == "kcm-settings":
-        _show_kcm_settings(response)
-    else:  # default
-        _show_kca(response)
+    if await vehicle.supports_endpoint("charge-schedule"):
+        endpoint_definition = await vehicle.get_endpoint_definition("charge-schedule")
+        response = await vehicle.get_charge_schedule()
+        if endpoint_definition.mode == "kcm-settings":
+            _show_kcm_settings(response)
+        else:  # default
+            _show_kca(response)
+    else:
+        charging_settings = await vehicle.get_charging_settings()
+        _show_charging_settings(charging_settings)
 
 
 def _show_kca(response: dict[str, Any]) -> None:
@@ -126,6 +130,44 @@ def _show_kcm_settings(response: dict[str, Any]) -> None:
                 headers=headers,
             )
         )
+
+
+def _show_charging_settings(response: KamereonVehicleChargingSettingsData) -> None:
+    """Display charge schedules (charging-settings)."""
+    click.echo(f"Mode: {response.mode}")
+    if not response.schedules:
+        click.echo("\nNo schedules found.")
+        return
+
+    for schedule in response.schedules:
+        active = " [Active]" if schedule.activated else ""
+        click.echo(f"\nSchedule ID: {schedule.id}{active}")
+
+        headers = [
+            "Day",
+            "Start time",
+            "End time",
+            "Duration",
+        ]
+        click.echo(
+            tabulate(
+                [_format_charge_schedule(schedule, key) for key in DAYS_OF_WEEK],
+                headers=headers,
+            )
+        )
+
+
+def _format_charge_schedule(schedule: ChargeSchedule, key: str) -> list[str]:
+    """Format a single day of a charge schedule."""
+    details: ChargeDaySchedule | None = getattr(schedule, key)
+    if not details:
+        return [key.capitalize(), "-", "-", "-"]
+    return [
+        key.capitalize(),
+        helpers.get_display_value(details.startTime, "tztime"),
+        helpers.get_display_value(details.get_end_time(), "tztime"),
+        helpers.get_display_value(details.duration, "minutes"),
+    ]
 
 
 async def _get_schedule(

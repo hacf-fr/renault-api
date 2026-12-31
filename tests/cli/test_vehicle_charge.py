@@ -227,6 +227,23 @@ def test_charge_schedule_show_alternate(
     assert result.output == snapshot
 
 
+@pytest.mark.parametrize("schedule_type", ["always", "multi"])
+def test_charging_settings_show(
+    mocked_responses: aiointercept,
+    cli_runner: CliRunner,
+    snapshot: SnapshotAssertion,
+    schedule_type: str,
+) -> None:
+    """It exits with a status code of zero."""
+    initialise_credential_store(include_account_id=True, include_vin=True)
+    fixtures.inject_get_vehicle_details(mocked_responses, "zoe_50.1.json")
+    fixtures.inject_get_charging_settings(mocked_responses, schedule_type)
+
+    result = cli_runner.invoke(__main__.main, "charge schedule show")
+    assert result.exit_code == 0, result.exception
+    assert result.output == snapshot
+
+
 def test_charging_settings_set(
     mocked_responses: aiointercept, cli_runner: CliRunner, snapshot: SnapshotAssertion
 ) -> None:
